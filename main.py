@@ -1,8 +1,19 @@
-"""One Line: The Christmas Tree's Complaint on Christmas Morning (154 of 200 characters)."""
-import os
+"""The Christmas Tree's Complaint on Christmas Morning."""
 
-tree_line = "I've held a crooked star, 200 lights and a cat since December 1st, my water bowl is dry, and now you're photographing the presents like they did the work."
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as out:
-    out.write(tree_line + "\n")
-print(tree_line)
+from pathlib import Path
+
+
+def main():
+    complaint = ", ".join((
+        "I've held a crooked star, 200 lights and a cat since December 1st",
+        "my water bowl is dry",
+        "and now you're photographing the presents like they did the work.",
+    ))
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes((complaint + "\n").encode("utf-8"))
+    print(complaint)
+
+
+if __name__ == "__main__":
+    main()
